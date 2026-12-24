@@ -10,12 +10,18 @@ object Deck{
     val suits = listOf("♦", "♥", "♠", "♣")
     val ranks = listOf("A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K")
 
-    fun printDeck(){
-        for (suit in suits.shuffled()){
-            for (rank in ranks.shuffled()){
-                print("$rank$suit ")
+    val cards = mutableListOf<String>()
+
+    init {
+        for (suit in suits){
+            for (rank in ranks){
+                cards.add("$rank$suit")
             }
         }
+    }
+
+    fun printDeck(){
+        println(cards.shuffled().joinToString(" "))
     }
 
 }
